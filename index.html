@@ -49,6 +49,14 @@ nav button.active b{color:var(--sage)}
 .back{margin:5px 0 22px}
 .inline-actions{display:flex;gap:8px;flex-wrap:wrap}
 .small-note{font-size:11px;color:var(--muted);line-height:1.5}
+.english-tabs{display:flex;gap:7px;overflow-x:auto;margin:18px 0 12px;padding-bottom:5px}
+.english-tabs button{white-space:nowrap;border:1px solid var(--line);border-radius:24px;padding:10px 13px;background:var(--paper);color:var(--muted);font-size:12px}
+.english-tabs button.active{background:var(--ink);color:white}
+.word-card{background:#f1eee5;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.word-card strong{font:23px Georgia,serif;display:block;margin:7px 0}
+.word-card small{color:var(--muted)}
+.practice-box{background:#eef0e9;border-radius:15px;padding:16px;margin:12px 0}
+
 @media(min-width:600px){main{padding-left:28px;padding-right:28px}.hero{min-height:530px}}
 </style>
 </head>
@@ -62,7 +70,7 @@ nav button.active b{color:var(--sage)}
   <div class="hero">
     <div class="hero-top"><div class="eyebrow">MY ISLAND · MALLORCA MOOD</div><h2>Deine Welt wartet.</h2><p>Tippe auf einen Ort und entdecke deinen Lebensbereich.</p></div>
     <button class="pin p1" onclick="openArea('Karriere & Business')">✧<span>Karriere</span></button>
-    <button class="pin p2" onclick="openArea('Finanzen')">◇<span>Finanzen</span></button>
+    <button class="pin p2" onclick="showPage('english')">A<span>English Hub</span></button>
     <button class="pin p3" onclick="openArea('Fitness & Gesundheit')">♡<span>Fitness</span></button>
     <button class="pin p4" onclick="openArea('Creator & Social Media')">◎<span>Creator</span></button>
     <button class="pin p5" onclick="openArea('Reisen & Lifestyle')">⌁<span>Reisen</span></button>
@@ -83,7 +91,72 @@ nav button.active b{color:var(--sage)}
   <div class="card"><div class="card-label">DEINE VISION</div><textarea id="areaVision" rows="3" placeholder="Wie soll sich dieser Lebensbereich anfühlen?"></textarea><button class="action" onclick="saveAreaVision()">Vision speichern</button></div>
   <div class="card"><div class="card-label">DEINE ZIELE</div><input id="goalInput" placeholder="Ein Ziel für diesen Bereich"><button class="action" onclick="addGoal()">Ziel hinzufügen +</button><div id="goalList"></div></div>
 </section>
-<section id="vision" class="hidden">
+
+<section id="english" class="hidden">
+  <button class="action light back" onclick="showPage('home')">← Zurück zur Insel</button>
+  <div class="eyebrow">YOUR PERSONAL LANGUAGE SPACE</div>
+  <h1>English Hub.</h1>
+  <p class="intro">Learn a little every day. Sammle Wörter, baue bessere Sätze und werde sicherer beim Sprechen.</p>
+  <div class="card">
+    <div class="row"><div><div class="card-label">YOUR PROGRESS</div><h2 id="englishWordCount" style="margin-bottom:3px">0 Vokabeln</h2><p class="small-note">Deine persönliche Sammlung</p></div><div style="font-size:30px">✧</div></div>
+  </div>
+  <div class="english-tabs">
+    <button class="active" onclick="englishTab('words',this)">Vokabeln</button>
+    <button onclick="englishTab('sentences',this)">Sätze</button>
+    <button onclick="englishTab('tenses',this)">Zeitformen</button>
+    <button onclick="englishTab('speaking',this)">Speaking</button>
+  </div>
+  <div id="english-words">
+    <div class="card">
+      <div class="card-label">ADD YOUR OWN VOCABULARY</div>
+      <label class="small-note" for="wordEnglish">Englisches Wort oder Ausdruck</label>
+      <input id="wordEnglish" placeholder="e.g. to figure out">
+      <label class="small-note" for="wordGerman">Deutsche Bedeutung</label>
+      <input id="wordGerman" placeholder="z. B. herausfinden">
+      <button class="action" onclick="addWord()">Vokabel speichern +</button>
+    </div>
+    <div class="card">
+      <div class="row"><div class="card-label">MY VOCABULARY</div><button class="action light" onclick="startWordQuiz()">Abfragen ↗</button></div>
+      <div id="wordList"></div>
+      <div id="wordQuiz" class="practice-box hidden"></div>
+    </div>
+  </div>
+  <div id="english-sentences" class="hidden">
+    <div class="card">
+      <div class="card-label">BUILD YOUR SENTENCE BANK</div>
+      <input id="sentenceEnglish" placeholder="Write your English sentence...">
+      <input id="sentenceGerman" placeholder="Deutsche Übersetzung (optional)">
+      <button class="action" onclick="addSentence()">Satz speichern +</button>
+    </div>
+    <div class="card"><div class="card-label">MY SENTENCES</div><div id="sentenceList"></div></div>
+  </div>
+  <div id="english-tenses" class="hidden">
+    <div class="card">
+      <div class="card-label">TENSE TRAINING</div>
+      <p class="intro">Wähle eine Zeitform und übe mit Beispielen und kleinen Aufgaben.</p>
+      <select id="tenseSelect" onchange="renderTense()">
+        <option value="present">Present Simple</option><option value="continuous">Present Continuous</option><option value="past">Past Simple</option><option value="presentPerfect">Present Perfect</option><option value="will">Will Future</option><option value="going">Going to Future</option>
+      </select>
+      <div id="tenseLesson" class="practice-box"></div>
+      <input id="tenseAnswer" placeholder="Your answer...">
+      <button class="action" onclick="checkTense()">Antwort prüfen</button>
+      <p id="tenseFeedback" class="small-note"></p>
+      <button class="action light" onclick="newTenseQuestion()">Neue Aufgabe ↻</button>
+    </div>
+  </div>
+  <div id="english-speaking" class="hidden">
+    <div class="card">
+      <div class="card-label">SPEAKING PRACTICE</div>
+      <p class="intro">Sprich deine Antwort laut auf Englisch. Du kannst sie anschließend hier notieren und verbessern.</p>
+      <div class="practice-box"><div class="card-label">YOUR DAILY SPEAKING PROMPT</div><h2 id="speakingPrompt">Tell me about your week.</h2><p class="small-note" id="speakingHint">Try to speak for 60 seconds. Don't worry about mistakes.</p></div>
+      <button class="action light" onclick="nextSpeakingPrompt()">Neue Sprechaufgabe ↻</button>
+      <textarea id="speakingAnswer" rows="5" placeholder="Write down what you said..."></textarea>
+      <button class="action" onclick="saveSpeaking()">Notiz speichern</button>
+      <p id="speakingSaved" class="small-note"></p>
+    </div>
+  </div>
+</section>
+\n<section id="vision" class="hidden">
   <div class="eyebrow">YOUR DREAM LIFE</div><h1>Meine Vision.</h1><p class="intro">Wie möchtest du leben? Was möchtest du fühlen, erleben und erschaffen?</p>
   <div class="card"><div class="card-label">MEINE VISION FÜR 2027</div><textarea id="mainVision" rows="8" placeholder="Im Jahr 2027 möchte ich ..."></textarea><button class="action" onclick="saveMainVision()">Vision speichern</button></div>
   <div class="card"><div class="card-label">WAS MÖCHTE ICH ERLEBEN?</div><textarea id="wishes" rows="5" placeholder="Orte, Erlebnisse, Meilensteine und kleine Dinge, auf die ich mich freue ..."></textarea><button class="action" onclick="saveWishes()">Wünsche speichern</button></div>
@@ -104,7 +177,7 @@ let tasks=JSON.parse(localStorage.getItem('inesTasks')||'[]');
 let goals=JSON.parse(localStorage.getItem('inesGoals')||'{}');
 let currentArea='';
 function persist(){localStorage.setItem('inesTasks',JSON.stringify(tasks));localStorage.setItem('inesGoals',JSON.stringify(goals))}
-function showPage(page,button){['home','detail','vision','tasks'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');else if(page==='home')document.querySelector('nav button').classList.add('active');renderTasks();window.scrollTo(0,0)}
+function showPage(page,button){['home','detail','english','vision','tasks'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');else if(page==='home')document.querySelector('nav button').classList.add('active');renderTasks();if(page==='english')renderEnglish();window.scrollTo(0,0)}
 function openArea(area){currentArea=area;document.getElementById('areaTitle').textContent=area;document.getElementById('areaVision').value=localStorage.getItem('inesVision-'+area)||'';renderGoals();showPage('detail')}
 function saveAreaVision(){localStorage.setItem('inesVision-'+currentArea,document.getElementById('areaVision').value);alert('Deine Vision wurde gespeichert.')}
 function addGoal(){let el=document.getElementById('goalInput');if(!el.value.trim())return;goals[currentArea]=goals[currentArea]||[];goals[currentArea].push(el.value.trim());persist();el.value='';renderGoals()}
@@ -115,8 +188,42 @@ function toggleTask(i){tasks[i].done=!tasks[i].done;persist();renderTasks()}
 function deleteTask(i){tasks.splice(i,1);persist();renderTasks()}
 function renderTasks(){let list=document.getElementById('taskList');if(!list)return;list.innerHTML=tasks.map((t,i)=>'<div class="task"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+i+')"><div style="flex:1"><span class="'+(t.done?'done':'')+'">'+escapeHTML(t.text)+'</span>'+(t.date?'<div class="small-note">'+new Date(t.date+'T12:00:00').toLocaleDateString('de-DE')+'</div>':'')+'</div><button class="action light" style="padding:6px 10px" onclick="deleteTask('+i+')">×</button></div>').join('')||'<p class="small-note">Noch keine Aufgaben. Füge deinen ersten kleinen Schritt hinzu.</p>';let open=tasks.filter(t=>!t.done).length;document.getElementById('taskCount').textContent=open+' offene Aufgaben';document.getElementById('taskSummary').textContent=open+' offen · '+(tasks.length-open)+' erledigt'}
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function saveMainVision(){localStorage.setItem('inesMainVision',document.getElementById('mainVision').value);alert('Deine Vision wurde gespeichert.')}
+
+let vocabulary=JSON.parse(localStorage.getItem('inesEnglishWords')||'[]');
+let sentences=JSON.parse(localStorage.getItem('inesEnglishSentences')||'[]');
+let wordQuizIndex=-1,tenseCurrent=null;
+const tenseData={
+ present:{name:'Present Simple',rule:'Für Routinen, Fakten und Dinge, die regelmäßig passieren.',example:'I work in fitness. / She works in fitness.',q:'She ___ (to work) in Hamburg every day.',a:'works'},
+ continuous:{name:'Present Continuous',rule:'Für Handlungen, die gerade jetzt oder vorübergehend passieren.',example:'I am learning English right now.',q:'I ___ (to learn) English at the moment.',a:'am learning'},
+ past:{name:'Past Simple',rule:'Für abgeschlossene Handlungen in der Vergangenheit.',example:'I visited Spain last year.',q:'Yesterday, I ___ (to visit) my friend.',a:'visited'},
+ presentPerfect:{name:'Present Perfect',rule:'Für Erfahrungen oder Vergangenes mit Bezug zur Gegenwart.',example:'I have already finished my workout.',q:'I ___ never ___ (to be) to London.',a:'have never been'},
+ will:{name:'Will Future',rule:'Für spontane Entscheidungen, Versprechen und Vorhersagen.',example:'I think it will be a great year.',q:'I think it ___ (to be) sunny tomorrow.',a:'will be'},
+ going:{name:'Going to Future',rule:'Für Pläne und Absichten.',example:'I am going to practice English tonight.',q:'I ___ (to travel) to Mallorca next month.',a:'am going to travel'}
+};
+const speakingPrompts=[
+['Tell me about your week.','Use the past tense. What happened?'],
+['What are your goals for next year?','Try to use going to and will.'],
+['Describe your dream lifestyle.','Speak for 60–90 seconds.'],
+['What do you enjoy about your job?','Give reasons and examples.'],
+['Tell me about a trip you will never forget.','Use the past tense and descriptive words.'],
+['What would you like to improve about your English?','Try to speak freely for one minute.']
+];
+function saveEnglish(){localStorage.setItem('inesEnglishWords',JSON.stringify(vocabulary));localStorage.setItem('inesEnglishSentences',JSON.stringify(sentences))}
+function englishTab(tab,btn){['words','sentences','tenses','speaking'].forEach(x=>document.getElementById('english-'+x).classList.toggle('hidden',x!==tab));document.querySelectorAll('.english-tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function renderEnglish(){document.getElementById('englishWordCount').textContent=vocabulary.length+' Vokabeln';document.getElementById('wordList').innerHTML=vocabulary.map((w,i)=>'<div class="goal"><strong>'+escapeHTML(w.en)+'</strong><br><span class="small-note">'+escapeHTML(w.de)+'</span><button class="action light" style="float:right;padding:5px 9px" onclick="removeWord('+i+')">×</button></div>').join('')||'<p class="small-note">Füge deine ersten eigenen Vokabeln hinzu.</p>';document.getElementById('sentenceList').innerHTML=sentences.map((s,i)=>'<div class="goal"><strong>'+escapeHTML(s.en)+'</strong>'+(s.de?'<br><span class="small-note">'+escapeHTML(s.de)+'</span>':'')+'<button class="action light" style="float:right;padding:5px 9px" onclick="removeSentence('+i+')">×</button></div>').join('')||'<p class="small-note">Hier sammelst du Sätze, die du im Alltag verwenden möchtest.</p>';renderTense()}
+function addWord(){let en=document.getElementById('wordEnglish'),de=document.getElementById('wordGerman');if(!en.value.trim()||!de.value.trim())return;vocabulary.push({en:en.value.trim(),de:de.value.trim()});saveEnglish();en.value='';de.value='';renderEnglish()}
+function removeWord(i){vocabulary.splice(i,1);saveEnglish();renderEnglish()}
+function addSentence(){let en=document.getElementById('sentenceEnglish'),de=document.getElementById('sentenceGerman');if(!en.value.trim())return;sentences.push({en:en.value.trim(),de:de.value.trim()});saveEnglish();en.value='';de.value='';renderEnglish()}
+function removeSentence(i){sentences.splice(i,1);saveEnglish();renderEnglish()}
+function startWordQuiz(){let box=document.getElementById('wordQuiz');if(!vocabulary.length){box.classList.remove('hidden');box.textContent='Füge zuerst ein paar Vokabeln hinzu.';return}wordQuizIndex=Math.floor(Math.random()*vocabulary.length);box.classList.remove('hidden');box.innerHTML='<div class="card-label">WHAT DOES THIS MEAN?</div><h2>'+escapeHTML(vocabulary[wordQuizIndex].en)+'</h2><button class="action light" onclick="revealWord()">Übersetzung anzeigen</button><p id="wordReveal" class="small-note"></p>'}
+function revealWord(){document.getElementById('wordReveal').textContent=vocabulary[wordQuizIndex].de}
+function renderTense(){let key=document.getElementById('tenseSelect').value,d=tenseData[key];document.getElementById('tenseLesson').innerHTML='<strong>'+d.name+'</strong><p>'+d.rule+'</p><p><em>'+d.example+'</em></p><hr><strong>Fill in the gap:</strong><p>'+d.q+'</p>';tenseCurrent=key;document.getElementById('tenseAnswer').value='';document.getElementById('tenseFeedback').textContent=''}
+function checkTense(){let answer=document.getElementById('tenseAnswer').value.trim().toLowerCase().replace(/\s+/g,' '),correct=tenseData[tenseCurrent].a;document.getElementById('tenseFeedback').textContent=answer===correct?'Correct! Sehr gut. ✨':'Noch nicht ganz. Tipp: '+correct}
+function newTenseQuestion(){renderTense()}
+function nextSpeakingPrompt(){let p=speakingPrompts[Math.floor(Math.random()*speakingPrompts.length)];document.getElementById('speakingPrompt').textContent=p[0];document.getElementById('speakingHint').textContent=p[1];document.getElementById('speakingAnswer').value='';document.getElementById('speakingSaved').textContent=''}
+function saveSpeaking(){localStorage.setItem('inesSpeakingNote',document.getElementById('speakingAnswer').value);document.getElementById('speakingSaved').textContent='Deine Notiz ist auf diesem Gerät gespeichert.'}
+\nfunction saveMainVision(){localStorage.setItem('inesMainVision',document.getElementById('mainVision').value);alert('Deine Vision wurde gespeichert.')}
 function saveWishes(){localStorage.setItem('inesWishes',document.getElementById('wishes').value);alert('Deine Wünsche wurden gespeichert.')}
-document.getElementById('mainVision').value=localStorage.getItem('inesMainVision')||'';document.getElementById('wishes').value=localStorage.getItem('inesWishes')||'';renderTasks();
+document.getElementById('mainVision').value=localStorage.getItem('inesMainVision')||'';document.getElementById('wishes').value=localStorage.getItem('inesWishes')||'';renderTasks();renderEnglish();
 </script>
 </body></html>
