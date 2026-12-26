@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e9">
+<title>INES ISLAND</title>
+<style>
+:root {
+  --cream:#f5f1e9; --sand:#e7dfd1; --brown:#40382f;
+  --muted:#81796d; --sage:#879783; --white:#fffdf9;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--cream); color:var(--brown);
+  font-family:Georgia,serif; min-height:100vh;
+}
+header { padding:25px 22px 15px; }
+.brand { letter-spacing:5px; font-size:21px; }
+.tagline { font:10px Arial,sans-serif; letter-spacing:3px; color:var(--muted); margin-top:7px; }
+main { padding:8px 18px 110px; max-width:650px; margin:auto; }
+.eyebrow { font:10px Arial,sans-serif; letter-spacing:3px; color:var(--muted); text-transform:uppercase; }
+h1 { font-size:34px; font-weight:normal; line-height:1.15; margin:12px 0; }
+.intro { font:14px/1.6 Arial,sans-serif; color:var(--muted); }
+.island {
+  position:relative; margin:22px 0; height:390px; overflow:hidden;
+  border-radius:24px;
+  background:
+   linear-gradient(180deg,rgba(20,40,44,.05),rgba(20,40,44,.15)),
+   url('https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=85') center/cover,
+   linear-gradient(145deg,#8fc8c3,#d8d1b3);
+  box-shadow:0 12px 30px #544c3b20;
+}
+.island:after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,transparent 55%,#1d302d55);
+  pointer-events:none;
+}
+.place {
+  position:absolute; z-index:2; transform:translate(-50%,-50%);
+  border:1px solid #ffffffbb; background:#fffdf0e8;
+  color:#51483d; border-radius:50px; padding:11px 12px;
+  font:11px Arial,sans-serif; box-shadow:0 3px 14px #263b3540;
+  white-space:nowrap; cursor:pointer;
+}
+.place:active { transform:translate(-50%,-50%) scale(.94); }
+.p1{left:25%;top:30%}.p2{left:72%;top:25%}
+.p3{left:30%;top:54%}.p4{left:76%;top:52%}
+.p5{left:50%;top:73%}.p6{left:50%;top:40%}
+.p7{left:18%;top:78%}.p8{left:82%;top:78%}
+.island-label {
+  position:absolute; z-index:2; bottom:17px; left:18px;
+  color:white; font:10px Arial,sans-serif; letter-spacing:3px;
+}
+.section { margin-top:30px; }
+.section-head { display:flex; justify-content:space-between; align-items:center; }
+h2 { font-size:25px; font-weight:normal; margin:8px 0 15px; }
+.card {
+  background:var(--white); border:1px solid #e8e0d4;
+  border-radius:18px; padding:17px; margin:10px 0;
+}
+.card small { font:10px Arial,sans-serif; letter-spacing:2px; color:var(--muted); }
+button, input, textarea { font:14px Arial,sans-serif; }
+.action {
+  background:var(--brown); color:white; border:0;
+  border-radius:30px; padding:12px 18px; cursor:pointer;
+}
+.secondary { background:var(--sand); color:var(--brown); }
+input, textarea {
+  width:100%; padding:13px; border:1px solid #ddd3c4;
+  background:#fffefa; border-radius:12px; color:var(--brown);
+  margin:7px 0 12px;
+}
+.task { display:flex; gap:10px; align-items:center; font:14px Arial,sans-serif; padding:10px 0; border-bottom:1px solid #eee8df; }
+.task input { width:18px; margin:0; accent-color:var(--sage); }
+.done { text-decoration:line-through; color:#999; }
+#detail { display:none; }
+nav {
+  position:fixed; bottom:0; left:0; right:0; z-index:5;
+  display:flex; justify-content:space-around; gap:4px;
+  padding:12px 8px calc(12px + env(safe-area-inset-bottom));
+  background:#fffdf5f2; border-top:1px solid #e5ddcf;
+  backdrop-filter:blur(14px);
+}
+nav button { border:0; background:none; color:var(--muted); font-size:11px; padding:6px 4px; }
+nav button.active { color:var(--brown); font-weight:bold; }
+.hidden { display:none; }
+@media(min-width:600px) {
+  main { padding-left:28px; padding-right:28px; }
+  .island { height:470px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">INES ISLAND</div>
+  <div class="tagline">DEIN LEBEN. DEINE INSEL.</div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="eyebrow">WELCOME TO YOUR ISLAND</div>
+    <h1>Dein Leben.<br>Deine Vision.</h1>
+    <p class="intro">Ein Ort für deine Träume, deine Ziele und alles, was du erreichen möchtest.</p>
+
+    <div class="island">
+      <button class="place p1" onclick="openArea('Career & Business')">✧ Career</button>
+      <button class="place p2" onclick="openArea('Finance')">◇ Finance</button>
+      <button class="place p3" onclick="openArea('Fitness & Health')">♡ Fitness</button>
+      <button class="place p4" onclick="openArea('Creator & Social')">◎ Creator</button>
+      <button class="place p5" onclick="openArea('Travel & Lifestyle')">⌁ Travel</button>
+      <button class="place p6" onclick="openArea('Mindset')">✦ Mindset</button>
+      <button class="place p7" onclick="openArea('Love & People')">♡ Love</button>
+      <button class="place p8" onclick="openArea('Home & Life')">⌂ Home</button>
+      <div class="island-label">EXPLORE YOUR WORLD · MALLORCA</div>
+    </div>
+
+    <div class="section">
+      <div class="eyebrow">YOUR DAILY FOCUS</div>
+      <h2>Was möchtest du heute bewegen?</h2>
+      <div class="card">
+        <small>DEINE OFFENEN AUFGABEN</small>
+        <h2 id="taskCount">0 Aufgaben</h2>
+        <button class="action" onclick="showPage('tasks')">Aufgaben ansehen →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="detail" class="hidden">
+    <button class="action secondary" onclick="showPage('home')">← Zurück zur Insel</button>
+    <div class="eyebrow" style="margin-top:28px">YOUR LIFE AREA</div>
+    <h1 id="areaTitle">Dein Lebensbereich</h1>
+    <div class="card">
+      <small>DEINE VISION</small>
+      <textarea id="visionInput" rows="3" placeholder="Wie soll dieser Lebensbereich für dich aussehen?"></textarea>
+      <button class="action" onclick="saveVision()">Vision speichern</button>
+    </div>
+    <div class="card">
+      <small>DEINE ZIELE</small>
+      <input id="goalInput" placeholder="Welches Ziel möchtest du erreichen?">
+      <button class="action" onclick="addGoal()">Ziel hinzufügen</button>
+      <div id="goalList"></div>
+    </div>
+  </section>
+
+  <section id="tasks" class="hidden">
+    <div class="eyebrow">YOUR PLANNING</div>
+    <h1>Deine To-dos.</h1>
+    <p class="intro">Kleine Schritte bringen dich deinen Zielen näher.</p>
+    <div class="card">
+      <small>NEUE AUFGABE</small>
+      <input id="taskInput" placeholder="Was möchtest du erledigen?">
+      <button class="action" onclick="addTask()">Aufgabe hinzufügen +</button>
+    </div>
+    <div class="card">
+      <small>DEINE AUFGABEN</small>
+      <div id="taskList"></div>
+    </div>
+  </section>
+
+  <section id="vision" class="hidden">
+    <div class="eyebrow">YOUR DREAM LIFE</div>
+    <h1>Meine Vision.</h1>
+    <p class="intro">Wie soll sich dein Leben anfühlen? Was möchtest du erleben und erschaffen?</p>
+    <div class="card">
+      <textarea id="mainVision" rows="7" placeholder="Meine Vision für mein Leben ..."></textarea>
+      <button class="action" onclick="localStorage.setItem('mainVision',document.getElementById('mainVision').value);alert('Deine Vision wurde gespeichert.')">Vision speichern</button>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">⌂<br>Insel</button>
+  <button onclick="showPage('vision',this)">✧<br>Vision</button>
+  <button onclick="showPage('tasks',this)">☷<br>To-dos</button>
+</nav>
+
+<script>
+const areas=['Career & Business','Finance','Fitness & Health','Creator & Social','Travel & Lifestyle','Mindset','Love & People','Home & Life'];
+let tasks=JSON.parse(localStorage.getItem('islandTasks')||'[]');
+let goals=JSON.parse(localStorage.getItem('islandGoals')||'{}');
+let currentArea='';
+
+function showPage(page,button) {
+  ['home','detail','tasks','vision'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById(page).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  if(page==='home') document.querySelector('nav button').classList.add('active');
+  renderTasks();
+}
+function openArea(area) {
+  currentArea=area;
+  document.getElementById('areaTitle').textContent=area;
+  document.getElementById('visionInput').value=localStorage.getItem('vision-'+area)||'';
+  renderGoals();
+  showPage('detail');
+}
+function saveVision() {
+  localStorage.setItem('vision-'+currentArea,document.getElementById('visionInput').value);
+  alert('Deine Vision wurde gespeichert.');
+}
+function addGoal() {
+  const input=document.getElementById('goalInput');
+  if(!input.value.trim()) return;
+  goals[currentArea]=goals[currentArea]||[];
+  goals[currentArea].push(input.value.trim());
+  localStorage.setItem('islandGoals',JSON.stringify(goals));
+  input.value=''; renderGoals();
+}
+function renderGoals() {
+  document.getElementById('goalList').innerHTML=(goals[currentArea]||[]).map(g=>'<p>✧ '+escapeHTML(g)+'</p>').join('');
+}
+function addTask() {
+  const input=document.getElementById('taskInput');
+  if(!input.value.trim()) return;
+  tasks.push({text:input.value.trim(),done:false});
+  localStorage.setItem('islandTasks',JSON.stringify(tasks));
+  input.value=''; renderTasks();
+}
+function toggleTask(index) {
+  tasks[index].done=!tasks[index].done;
+  localStorage.setItem('islandTasks',JSON.stringify(tasks));
+  renderTasks();
+}
+function renderTasks() {
+  document.getElementById('taskList').innerHTML=tasks.map((t,i)=>
+    '<div class="task"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+i+')"><span class="'+(t.done?'done':'')+'">'+escapeHTML(t.text)+'</span></div>'
+  ).join('') || '<p class="intro">Noch keine Aufgaben. Zeit, anzufangen!</p>';
+  document.getElementById('taskCount').textContent=tasks.filter(t=>!t.done).length+' offene Aufgaben';
+}
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+document.getElementById('mainVision').value=localStorage.getItem('mainVision')||'';
+renderTasks();
+</script>
+</body>
+</html>
+m
