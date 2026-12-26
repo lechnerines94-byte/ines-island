@@ -1,241 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f1e9">
+<meta name="theme-color" content="#f4f0e7">
 <title>INES ISLAND</title>
 <style>
-:root {
-  --cream:#f5f1e9; --sand:#e7dfd1; --brown:#40382f;
-  --muted:#81796d; --sage:#879783; --white:#fffdf9;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0; background:var(--cream); color:var(--brown);
-  font-family:Georgia,serif; min-height:100vh;
-}
-header { padding:25px 22px 15px; }
-.brand { letter-spacing:5px; font-size:21px; }
-.tagline { font:10px Arial,sans-serif; letter-spacing:3px; color:var(--muted); margin-top:7px; }
-main { padding:8px 18px 110px; max-width:650px; margin:auto; }
-.eyebrow { font:10px Arial,sans-serif; letter-spacing:3px; color:var(--muted); text-transform:uppercase; }
-h1 { font-size:34px; font-weight:normal; line-height:1.15; margin:12px 0; }
-.intro { font:14px/1.6 Arial,sans-serif; color:var(--muted); }
-.island {
-  position:relative; margin:22px 0; height:390px; overflow:hidden;
-  border-radius:24px;
-  background:
-   linear-gradient(180deg,rgba(20,40,44,.05),rgba(20,40,44,.15)),
-   url('https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=85') center/cover,
-   linear-gradient(145deg,#8fc8c3,#d8d1b3);
-  box-shadow:0 12px 30px #544c3b20;
-}
-.island:after {
-  content:""; position:absolute; inset:0;
-  background:linear-gradient(180deg,transparent 55%,#1d302d55);
-  pointer-events:none;
-}
-.place {
-  position:absolute; z-index:2; transform:translate(-50%,-50%);
-  border:1px solid #ffffffbb; background:#fffdf0e8;
-  color:#51483d; border-radius:50px; padding:11px 12px;
-  font:11px Arial,sans-serif; box-shadow:0 3px 14px #263b3540;
-  white-space:nowrap; cursor:pointer;
-}
-.place:active { transform:translate(-50%,-50%) scale(.94); }
-.p1{left:25%;top:30%}.p2{left:72%;top:25%}
-.p3{left:30%;top:54%}.p4{left:76%;top:52%}
-.p5{left:50%;top:73%}.p6{left:50%;top:40%}
-.p7{left:18%;top:78%}.p8{left:82%;top:78%}
-.island-label {
-  position:absolute; z-index:2; bottom:17px; left:18px;
-  color:white; font:10px Arial,sans-serif; letter-spacing:3px;
-}
-.section { margin-top:30px; }
-.section-head { display:flex; justify-content:space-between; align-items:center; }
-h2 { font-size:25px; font-weight:normal; margin:8px 0 15px; }
-.card {
-  background:var(--white); border:1px solid #e8e0d4;
-  border-radius:18px; padding:17px; margin:10px 0;
-}
-.card small { font:10px Arial,sans-serif; letter-spacing:2px; color:var(--muted); }
-button, input, textarea { font:14px Arial,sans-serif; }
-.action {
-  background:var(--brown); color:white; border:0;
-  border-radius:30px; padding:12px 18px; cursor:pointer;
-}
-.secondary { background:var(--sand); color:var(--brown); }
-input, textarea {
-  width:100%; padding:13px; border:1px solid #ddd3c4;
-  background:#fffefa; border-radius:12px; color:var(--brown);
-  margin:7px 0 12px;
-}
-.task { display:flex; gap:10px; align-items:center; font:14px Arial,sans-serif; padding:10px 0; border-bottom:1px solid #eee8df; }
-.task input { width:18px; margin:0; accent-color:var(--sage); }
-.done { text-decoration:line-through; color:#999; }
-#detail { display:none; }
-nav {
-  position:fixed; bottom:0; left:0; right:0; z-index:5;
-  display:flex; justify-content:space-around; gap:4px;
-  padding:12px 8px calc(12px + env(safe-area-inset-bottom));
-  background:#fffdf5f2; border-top:1px solid #e5ddcf;
-  backdrop-filter:blur(14px);
-}
-nav button { border:0; background:none; color:var(--muted); font-size:11px; padding:6px 4px; }
-nav button.active { color:var(--brown); font-weight:bold; }
-.hidden { display:none; }
-@media(min-width:600px) {
-  main { padding-left:28px; padding-right:28px; }
-  .island { height:470px; }
-}
+:root{--cream:#f4f0e7;--paper:#fffdf8;--sand:#e7dece;--ink:#332f29;--muted:#827b70;--sage:#899783;--line:#e9e1d5;--shadow:0 12px 35px #40382f12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:24px 22px 16px;display:flex;justify-content:space-between;align-items:center}
+.brand{font:20px Georgia,serif;letter-spacing:5px}.tagline{font-size:9px;letter-spacing:2.5px;color:var(--muted);margin-top:6px}
+main{max-width:680px;margin:auto;padding:8px 18px 110px}
+.eyebrow{font-size:9px;letter-spacing:2.6px;color:var(--muted);text-transform:uppercase}
+h1{font:normal 37px/1.12 Georgia,serif;letter-spacing:-.7px;margin:12px 0}
+h2{font:normal 25px Georgia,serif;margin:9px 0 15px}
+.intro{font:14px/1.65 Arial,sans-serif;color:var(--muted);margin:0}
+.hero{margin-top:24px;position:relative;min-height:450px;border-radius:25px;overflow:hidden;background:#7ba7a5;box-shadow:var(--shadow);isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:url('https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1500&q=90');background-position:center;background-size:cover;transform:scale(1.015)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#172e3030 0%,transparent 35%,#172e3055 100%)}
+.hero-top{padding:22px;color:white}
+.hero-top .eyebrow{color:#ffffffd9}
+.hero-top h2{font-size:29px;margin:9px 0 5px}
+.hero-top p{font-size:12px;color:#ffffffdf;margin:0}
+.pin{position:absolute;transform:translate(-50%,-50%);width:45px;height:45px;border:1px solid #ffffffd9;border-radius:50%;background:#fffdf0ed;color:#3e493f;box-shadow:0 4px 18px #203b3540;font-size:18px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
+.pin span{position:absolute;top:48px;left:50%;transform:translateX(-50%);font:10px Arial,sans-serif;color:white;text-shadow:0 1px 5px #172e30;white-space:nowrap}
+.pin:active{scale:.94}
+.p1{left:23%;top:48%}.p2{left:75%;top:39%}.p3{left:35%;top:68%}.p4{left:72%;top:68%}.p5{left:51%;top:82%}.p6{left:52%;top:52%}.p7{left:17%;top:82%}.p8{left:86%;top:84%}
+.hero-foot{position:absolute;bottom:17px;left:19px;color:white;font-size:9px;letter-spacing:2.5px}
+.section{margin-top:30px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:11px 0;box-shadow:0 5px 20px #40382f08}
+.card-label{font-size:9px;letter-spacing:2px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.action{border:0;border-radius:30px;padding:13px 18px;background:var(--ink);color:white;font-size:13px;cursor:pointer}
+.action.light{background:var(--sand);color:var(--ink)}
+input,textarea,select{width:100%;border:1px solid #ded5c7;background:#fffefa;border-radius:12px;padding:13px;margin:8px 0 12px;font:14px Arial,sans-serif;color:var(--ink)}
+textarea{resize:vertical;line-height:1.5}
+.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.task:last-child{border:0}.task input{width:18px;height:18px;margin:0;accent-color:var(--sage)}
+.done{text-decoration:line-through;color:#9b958b}
+.goal{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.goal:last-child{border:0}
+.hidden{display:none!important}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;background:#fffdf4ed;border-top:1px solid var(--line);backdrop-filter:blur(16px);padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 12px;min-width:65px}
+nav button b{display:block;font-size:19px;font-weight:normal;margin-bottom:3px}
+nav button.active{color:var(--ink)}
+nav button.active b{color:var(--sage)}
+.back{margin:5px 0 22px}
+.inline-actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-note{font-size:11px;color:var(--muted);line-height:1.5}
+@media(min-width:600px){main{padding-left:28px;padding-right:28px}.hero{min-height:530px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">INES ISLAND</div>
-  <div class="tagline">DEIN LEBEN. DEINE INSEL.</div>
-</header>
-
+<header><div><div class="brand">INES ISLAND</div><div class="tagline">DEIN LEBEN. DEINE INSEL.</div></div></header>
 <main>
-  <section id="home">
-    <div class="eyebrow">WELCOME TO YOUR ISLAND</div>
-    <h1>Dein Leben.<br>Deine Vision.</h1>
-    <p class="intro">Ein Ort für deine Träume, deine Ziele und alles, was du erreichen möchtest.</p>
-
-    <div class="island">
-      <button class="place p1" onclick="openArea('Career & Business')">✧ Career</button>
-      <button class="place p2" onclick="openArea('Finance')">◇ Finance</button>
-      <button class="place p3" onclick="openArea('Fitness & Health')">♡ Fitness</button>
-      <button class="place p4" onclick="openArea('Creator & Social')">◎ Creator</button>
-      <button class="place p5" onclick="openArea('Travel & Lifestyle')">⌁ Travel</button>
-      <button class="place p6" onclick="openArea('Mindset')">✦ Mindset</button>
-      <button class="place p7" onclick="openArea('Love & People')">♡ Love</button>
-      <button class="place p8" onclick="openArea('Home & Life')">⌂ Home</button>
-      <div class="island-label">EXPLORE YOUR WORLD · MALLORCA</div>
-    </div>
-
-    <div class="section">
-      <div class="eyebrow">YOUR DAILY FOCUS</div>
-      <h2>Was möchtest du heute bewegen?</h2>
-      <div class="card">
-        <small>DEINE OFFENEN AUFGABEN</small>
-        <h2 id="taskCount">0 Aufgaben</h2>
-        <button class="action" onclick="showPage('tasks')">Aufgaben ansehen →</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="detail" class="hidden">
-    <button class="action secondary" onclick="showPage('home')">← Zurück zur Insel</button>
-    <div class="eyebrow" style="margin-top:28px">YOUR LIFE AREA</div>
-    <h1 id="areaTitle">Dein Lebensbereich</h1>
-    <div class="card">
-      <small>DEINE VISION</small>
-      <textarea id="visionInput" rows="3" placeholder="Wie soll dieser Lebensbereich für dich aussehen?"></textarea>
-      <button class="action" onclick="saveVision()">Vision speichern</button>
-    </div>
-    <div class="card">
-      <small>DEINE ZIELE</small>
-      <input id="goalInput" placeholder="Welches Ziel möchtest du erreichen?">
-      <button class="action" onclick="addGoal()">Ziel hinzufügen</button>
-      <div id="goalList"></div>
-    </div>
-  </section>
-
-  <section id="tasks" class="hidden">
-    <div class="eyebrow">YOUR PLANNING</div>
-    <h1>Deine To-dos.</h1>
-    <p class="intro">Kleine Schritte bringen dich deinen Zielen näher.</p>
-    <div class="card">
-      <small>NEUE AUFGABE</small>
-      <input id="taskInput" placeholder="Was möchtest du erledigen?">
-      <button class="action" onclick="addTask()">Aufgabe hinzufügen +</button>
-    </div>
-    <div class="card">
-      <small>DEINE AUFGABEN</small>
-      <div id="taskList"></div>
-    </div>
-  </section>
-
-  <section id="vision" class="hidden">
-    <div class="eyebrow">YOUR DREAM LIFE</div>
-    <h1>Meine Vision.</h1>
-    <p class="intro">Wie soll sich dein Leben anfühlen? Was möchtest du erleben und erschaffen?</p>
-    <div class="card">
-      <textarea id="mainVision" rows="7" placeholder="Meine Vision für mein Leben ..."></textarea>
-      <button class="action" onclick="localStorage.setItem('mainVision',document.getElementById('mainVision').value);alert('Deine Vision wurde gespeichert.')">Vision speichern</button>
-    </div>
-  </section>
+<section id="home">
+  <div class="eyebrow">WELCOME TO YOUR ISLAND</div>
+  <h1>Dein Leben.<br>Deine Vision.</h1>
+  <p class="intro">Ein persönlicher Ort für das, was dir wichtig ist – deine Visionen, Ziele und nächsten Schritte.</p>
+  <div class="hero">
+    <div class="hero-top"><div class="eyebrow">MY ISLAND · MALLORCA MOOD</div><h2>Deine Welt wartet.</h2><p>Tippe auf einen Ort und entdecke deinen Lebensbereich.</p></div>
+    <button class="pin p1" onclick="openArea('Karriere & Business')">✧<span>Karriere</span></button>
+    <button class="pin p2" onclick="openArea('Finanzen')">◇<span>Finanzen</span></button>
+    <button class="pin p3" onclick="openArea('Fitness & Gesundheit')">♡<span>Fitness</span></button>
+    <button class="pin p4" onclick="openArea('Creator & Social Media')">◎<span>Creator</span></button>
+    <button class="pin p5" onclick="openArea('Reisen & Lifestyle')">⌁<span>Reisen</span></button>
+    <button class="pin p6" onclick="openArea('Mindset & Entwicklung')">✦<span>Mindset</span></button>
+    <button class="pin p7" onclick="openArea('Liebe & Menschen')">♡<span>Menschen</span></button>
+    <button class="pin p8" onclick="openArea('Zuhause & Alltag')">⌂<span>Zuhause</span></button>
+    <div class="hero-foot">EXPLORE · DREAM · DO</div>
+  </div>
+  <div class="section">
+    <div class="eyebrow">YOUR NEXT STEPS</div><h2>Was möchtest du bewegen?</h2>
+    <div class="card"><div class="row"><div><div class="card-label">OFFENE TO-DOS</div><h2 id="taskCount">0 Aufgaben</h2></div><button class="action" onclick="showPage('tasks')">Ansehen →</button></div></div>
+    <div class="card"><div class="row"><div><div class="card-label">DEINE AUSRICHTUNG</div><h2 style="margin-bottom:3px">My Vision</h2><p class="small-note">Halte fest, wie dein Leben aussehen soll.</p></div><button class="action light" onclick="showPage('vision')">Öffnen</button></div></div>
+  </div>
+</section>
+<section id="detail" class="hidden">
+  <button class="action light back" onclick="showPage('home')">← Zurück zur Insel</button>
+  <div class="eyebrow">MY LIFE AREA</div><h1 id="areaTitle">Lebensbereich</h1>
+  <div class="card"><div class="card-label">DEINE VISION</div><textarea id="areaVision" rows="3" placeholder="Wie soll sich dieser Lebensbereich anfühlen?"></textarea><button class="action" onclick="saveAreaVision()">Vision speichern</button></div>
+  <div class="card"><div class="card-label">DEINE ZIELE</div><input id="goalInput" placeholder="Ein Ziel für diesen Bereich"><button class="action" onclick="addGoal()">Ziel hinzufügen +</button><div id="goalList"></div></div>
+</section>
+<section id="vision" class="hidden">
+  <div class="eyebrow">YOUR DREAM LIFE</div><h1>Meine Vision.</h1><p class="intro">Wie möchtest du leben? Was möchtest du fühlen, erleben und erschaffen?</p>
+  <div class="card"><div class="card-label">MEINE VISION FÜR 2027</div><textarea id="mainVision" rows="8" placeholder="Im Jahr 2027 möchte ich ..."></textarea><button class="action" onclick="saveMainVision()">Vision speichern</button></div>
+  <div class="card"><div class="card-label">WAS MÖCHTE ICH ERLEBEN?</div><textarea id="wishes" rows="5" placeholder="Orte, Erlebnisse, Meilensteine und kleine Dinge, auf die ich mich freue ..."></textarea><button class="action" onclick="saveWishes()">Wünsche speichern</button></div>
+</section>
+<section id="tasks" class="hidden">
+  <div class="eyebrow">YOUR PLANNING</div><h1>Deine To-dos.</h1><p class="intro">Ein Schritt nach dem anderen. Alles, was du angehst, zählt.</p>
+  <div class="card"><div class="card-label">NEUE AUFGABE</div><input id="taskInput" placeholder="Was möchtest du erledigen?"><div class="row"><input id="taskDate" type="date" aria-label="Fälligkeitsdatum"><button class="action" onclick="addTask()">Hinzufügen +</button></div></div>
+  <div class="card"><div class="row"><div class="card-label">DEINE AUFGABEN</div><span class="small-note" id="taskSummary"></span></div><div id="taskList"></div></div>
+</section>
 </main>
-
 <nav>
-  <button class="active" onclick="showPage('home',this)">⌂<br>Insel</button>
-  <button onclick="showPage('vision',this)">✧<br>Vision</button>
-  <button onclick="showPage('tasks',this)">☷<br>To-dos</button>
+<button class="active" onclick="showPage('home',this)"><b>⌂</b>Insel</button>
+<button onclick="showPage('vision',this)"><b>✧</b>Vision</button>
+<button onclick="showPage('tasks',this)"><b>☷</b>To-dos</button>
 </nav>
-
 <script>
-const areas=['Career & Business','Finance','Fitness & Health','Creator & Social','Travel & Lifestyle','Mindset','Love & People','Home & Life'];
-let tasks=JSON.parse(localStorage.getItem('islandTasks')||'[]');
-let goals=JSON.parse(localStorage.getItem('islandGoals')||'{}');
+let tasks=JSON.parse(localStorage.getItem('inesTasks')||'[]');
+let goals=JSON.parse(localStorage.getItem('inesGoals')||'{}');
 let currentArea='';
-
-function showPage(page,button) {
-  ['home','detail','tasks','vision'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-  document.getElementById(page).classList.remove('hidden');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(button) button.classList.add('active');
-  if(page==='home') document.querySelector('nav button').classList.add('active');
-  renderTasks();
-}
-function openArea(area) {
-  currentArea=area;
-  document.getElementById('areaTitle').textContent=area;
-  document.getElementById('visionInput').value=localStorage.getItem('vision-'+area)||'';
-  renderGoals();
-  showPage('detail');
-}
-function saveVision() {
-  localStorage.setItem('vision-'+currentArea,document.getElementById('visionInput').value);
-  alert('Deine Vision wurde gespeichert.');
-}
-function addGoal() {
-  const input=document.getElementById('goalInput');
-  if(!input.value.trim()) return;
-  goals[currentArea]=goals[currentArea]||[];
-  goals[currentArea].push(input.value.trim());
-  localStorage.setItem('islandGoals',JSON.stringify(goals));
-  input.value=''; renderGoals();
-}
-function renderGoals() {
-  document.getElementById('goalList').innerHTML=(goals[currentArea]||[]).map(g=>'<p>✧ '+escapeHTML(g)+'</p>').join('');
-}
-function addTask() {
-  const input=document.getElementById('taskInput');
-  if(!input.value.trim()) return;
-  tasks.push({text:input.value.trim(),done:false});
-  localStorage.setItem('islandTasks',JSON.stringify(tasks));
-  input.value=''; renderTasks();
-}
-function toggleTask(index) {
-  tasks[index].done=!tasks[index].done;
-  localStorage.setItem('islandTasks',JSON.stringify(tasks));
-  renderTasks();
-}
-function renderTasks() {
-  document.getElementById('taskList').innerHTML=tasks.map((t,i)=>
-    '<div class="task"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+i+')"><span class="'+(t.done?'done':'')+'">'+escapeHTML(t.text)+'</span></div>'
-  ).join('') || '<p class="intro">Noch keine Aufgaben. Zeit, anzufangen!</p>';
-  document.getElementById('taskCount').textContent=tasks.filter(t=>!t.done).length+' offene Aufgaben';
-}
-function escapeHTML(s) {
-  return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-document.getElementById('mainVision').value=localStorage.getItem('mainVision')||'';
-renderTasks();
+function persist(){localStorage.setItem('inesTasks',JSON.stringify(tasks));localStorage.setItem('inesGoals',JSON.stringify(goals))}
+function showPage(page,button){['home','detail','vision','tasks'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');else if(page==='home')document.querySelector('nav button').classList.add('active');renderTasks();window.scrollTo(0,0)}
+function openArea(area){currentArea=area;document.getElementById('areaTitle').textContent=area;document.getElementById('areaVision').value=localStorage.getItem('inesVision-'+area)||'';renderGoals();showPage('detail')}
+function saveAreaVision(){localStorage.setItem('inesVision-'+currentArea,document.getElementById('areaVision').value);alert('Deine Vision wurde gespeichert.')}
+function addGoal(){let el=document.getElementById('goalInput');if(!el.value.trim())return;goals[currentArea]=goals[currentArea]||[];goals[currentArea].push(el.value.trim());persist();el.value='';renderGoals()}
+function renderGoals(){document.getElementById('goalList').innerHTML=(goals[currentArea]||[]).map((g,i)=>'<div class="goal">✧ '+escapeHTML(g)+' <button class="action light" style="float:right;padding:5px 9px" onclick="removeGoal('+i+')">×</button></div>').join('')||'<p class="small-note">Hier ist Platz für deine Ziele.</p>'}
+function removeGoal(i){goals[currentArea].splice(i,1);persist();renderGoals()}
+function addTask(){let el=document.getElementById('taskInput');if(!el.value.trim())return;tasks.push({text:el.value.trim(),date:document.getElementById('taskDate').value,done:false});persist();el.value='';document.getElementById('taskDate').value='';renderTasks()}
+function toggleTask(i){tasks[i].done=!tasks[i].done;persist();renderTasks()}
+function deleteTask(i){tasks.splice(i,1);persist();renderTasks()}
+function renderTasks(){let list=document.getElementById('taskList');if(!list)return;list.innerHTML=tasks.map((t,i)=>'<div class="task"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+i+')"><div style="flex:1"><span class="'+(t.done?'done':'')+'">'+escapeHTML(t.text)+'</span>'+(t.date?'<div class="small-note">'+new Date(t.date+'T12:00:00').toLocaleDateString('de-DE')+'</div>':'')+'</div><button class="action light" style="padding:6px 10px" onclick="deleteTask('+i+')">×</button></div>').join('')||'<p class="small-note">Noch keine Aufgaben. Füge deinen ersten kleinen Schritt hinzu.</p>';let open=tasks.filter(t=>!t.done).length;document.getElementById('taskCount').textContent=open+' offene Aufgaben';document.getElementById('taskSummary').textContent=open+' offen · '+(tasks.length-open)+' erledigt'}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveMainVision(){localStorage.setItem('inesMainVision',document.getElementById('mainVision').value);alert('Deine Vision wurde gespeichert.')}
+function saveWishes(){localStorage.setItem('inesWishes',document.getElementById('wishes').value);alert('Deine Wünsche wurden gespeichert.')}
+document.getElementById('mainVision').value=localStorage.getItem('inesMainVision')||'';document.getElementById('wishes').value=localStorage.getItem('inesWishes')||'';renderTasks();
 </script>
-</body>
-</html>
-m
+</body></html>
