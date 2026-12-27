@@ -56,6 +56,7 @@ nav button.active b{color:var(--sage)}
 .word-card strong{font:23px Georgia,serif;display:block;margin:7px 0}
 .word-card small{color:var(--muted)}
 .practice-box{background:#eef0e9;border-radius:15px;padding:16px;margin:12px 0}
+.vision-display{background:linear-gradient(135deg,#fffdf8,#f1eadf);border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0;color:var(--ink);font:17px/1.7 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;min-height:72px;box-shadow:0 5px 18px #40382f08}
 
 @media(min-width:600px){.hero{width:min(100vw,720px);margin-left:calc(50% - min(50vw,360px))}.island-welcome{top:32px;right:38px}#home .section{padding:0 28px}}
 </style>
@@ -155,7 +156,7 @@ nav button.active b{color:var(--sage)}
 <section id="vision" class="hidden">
   <div class="section" style="padding:0 18px">
     <div class="eyebrow">YOUR DREAM LIFE</div><h1>Meine Vision 2027.</h1>
-    <div class="card" style="margin-top:22px"><div class="card-label">MY BIG PICTURE</div><h2>Das große Ganze.</h2><textarea id="mainVision" rows="7" placeholder="Im Jahr 2027 fühlt sich mein Leben ..."></textarea><button class="action" onclick="saveMainVision()">Vision speichern</button></div>
+    <div class="card" style="margin-top:22px"><div class="card-label">MY BIG PICTURE</div><h2>Das große Ganze.</h2><div id="visionDisplay" class="vision-display hidden"></div><textarea id="mainVision" rows="7" placeholder="Im Jahr 2027 fühlt sich mein Leben ..."></textarea><div class="inline-actions"><button class="action" id="saveVisionBtn" onclick="saveMainVision()">Vision speichern</button><button class="action light hidden" id="editVisionBtn" onclick="editMainVision()">Bearbeiten</button></div></div>
     <div class="card"><div class="card-label">THINGS I WANT TO DO</div><h2>Meine 2027 Bucket List.</h2><div class="row" style="align-items:flex-start"><input id="wishInput" placeholder="Was möchtest du unbedingt erleben?" style="flex:1;min-width:0"><button class="action" style="margin-top:8px;white-space:nowrap" onclick="addWish()">Hinzufügen +</button></div><div id="wishList"></div><p class="small-note" id="wishProgress"></p></div>
     <div class="card"><div class="card-label">MY MANTRAS</div><h2>Meine Leitsätze.</h2><div class="practice-box" style="text-align:center"><div class="card-label">MY 2027 REMINDER</div><h2 style="font:italic 22px Georgia,serif;line-height:1.35;margin:12px 0">Dream it. Believe it. Receive it.</h2></div><input id="mantraInput" placeholder="Dein persönlicher Leitsatz ..."><button class="action" onclick="addMantra()">Leitsatz hinzufügen +</button><div id="mantraList"></div></div>
   </div>
@@ -225,7 +226,9 @@ function newTenseQuestion(){renderTense()}
 function nextSpeakingPrompt(){let p=speakingPrompts[Math.floor(Math.random()*speakingPrompts.length)];document.getElementById('speakingPrompt').textContent=p[0];document.getElementById('speakingHint').textContent=p[1];document.getElementById('speakingAnswer').value='';document.getElementById('speakingSaved').textContent=''}
 function saveSpeaking(){localStorage.setItem('inesSpeakingNote',document.getElementById('speakingAnswer').value);document.getElementById('speakingSaved').textContent='Deine Notiz ist auf diesem Gerät gespeichert.'}
 
-function saveMainVision(){localStorage.setItem('inesMainVision',document.getElementById('mainVision').value);alert('Deine Vision wurde gespeichert.')}
+function saveMainVision(){const value=document.getElementById('mainVision').value.trim();localStorage.setItem('inesMainVision',value);showSavedVision(value)}
+function showSavedVision(value){document.getElementById('visionDisplay').textContent=value;document.getElementById('visionDisplay').classList.remove('hidden');document.getElementById('mainVision').classList.add('hidden');document.getElementById('saveVisionBtn').classList.add('hidden');document.getElementById('editVisionBtn').classList.remove('hidden')}
+function editMainVision(){document.getElementById('visionDisplay').classList.add('hidden');document.getElementById('mainVision').classList.remove('hidden');document.getElementById('saveVisionBtn').classList.remove('hidden');document.getElementById('editVisionBtn').classList.add('hidden');document.getElementById('mainVision').focus()}
 function saveWishes(){localStorage.setItem('inesWishes',wishes.map(w=>(w.done?'✓ ':'')+w.text).join(String.fromCharCode(10)))}
 function addWish(){let el=document.getElementById('wishInput');if(!el.value.trim())return;wishes.push({text:el.value.trim(),done:false});localStorage.setItem('ines2027Things',JSON.stringify(wishes));el.value='';renderVisionLists()}
 function toggleWish(i){wishes[i].done=!wishes[i].done;localStorage.setItem('ines2027Things',JSON.stringify(wishes));saveWishes();renderVisionLists()}
@@ -233,6 +236,6 @@ function deleteWish(i){wishes.splice(i,1);localStorage.setItem('ines2027Things',
 function addMantra(){let el=document.getElementById('mantraInput');if(!el.value.trim())return;mantras.push(el.value.trim());localStorage.setItem('ines2027Mantras',JSON.stringify(mantras));el.value='';renderVisionLists()}
 function deleteMantra(i){mantras.splice(i,1);localStorage.setItem('ines2027Mantras',JSON.stringify(mantras));renderVisionLists()}
 function renderVisionLists(){let wl=document.getElementById('wishList');if(wl)wl.innerHTML=wishes.map((w,i)=>'<div class="task"><input type="checkbox" '+(w.done?'checked':'')+' onchange="toggleWish('+i+')"><span style="flex:1" class="'+(w.done?'done':'')+'">'+escapeHTML(w.text)+'</span><button class="action light" style="padding:6px 10px" onclick="deleteWish('+i+')">×</button></div>').join('')||'<p class="small-note">Deine Bucket List wartet auf die ersten Abenteuer.</p>';let progress=document.getElementById('wishProgress');if(progress)progress.textContent=wishes.filter(w=>w.done).length+' von '+wishes.length+' Erlebnissen abgehakt';let ml=document.getElementById('mantraList');if(ml)ml.innerHTML=mantras.map((m,i)=>'<div class="word-card"><div class="row"><strong style="font:italic 18px Georgia,serif">'+escapeHTML(m)+'</strong><button class="action light" style="padding:6px 10px" onclick="deleteMantra('+i+')">×</button></div></div>').join('')||'<p class="small-note">Hier sammelst du deine persönlichen Leitsätze.</p>'}
-document.getElementById('mainVision').value=localStorage.getItem('inesMainVision')||'';renderVisionLists();renderTasks();renderEnglish();
+document.getElementById('mainVision').value=localStorage.getItem('inesMainVision')||'';if(document.getElementById('mainVision').value.trim())showSavedVision(document.getElementById('mainVision').value);renderVisionLists();renderTasks();renderEnglish();
 </script>
 </body></html>
