@@ -57,6 +57,7 @@ nav button.active b{color:var(--sage)}
 .word-card small{color:var(--muted)}
 .practice-box{background:#eef0e9;border-radius:15px;padding:16px;margin:12px 0}
 .vision-display{background:linear-gradient(135deg,#fffdf8,#f1eadf);border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0;color:var(--ink);font:17px/1.7 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;min-height:72px;box-shadow:0 5px 18px #40382f08}
+.fitness-day{padding:13px 0;border-bottom:1px solid var(--line)}.fitness-day:last-child{border-bottom:0}.fitness-entry{background:#f4f0e7;border-radius:12px;padding:12px;margin-top:8px}.fitness-entry .small-note{margin-top:5px}.fitness-week select,.fitness-week input,.fitness-week textarea,#fitnessContent input,#fitnessContent textarea,#fitnessContent select{font-size:14px}.fitness-library-item{padding:13px 0;border-bottom:1px solid var(--line)}.fitness-library-item:last-child{border-bottom:0}
 .mantra-card{background:#f1eee5;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;min-width:0}.mantra-text{font:italic clamp(18px,5vw,23px)/1.45 Georgia,serif;overflow-wrap:anywhere;word-break:normal;white-space:pre-wrap;min-width:0;flex:1;text-align:left}.mantra-actions{display:flex;gap:7px;flex-shrink:0}.mantra-edit{width:100%;min-height:90px;margin:14px 0 8px;font:15px/1.5 Arial,sans-serif}
 
 @media(min-width:600px){.hero{width:min(100vw,720px);margin-left:calc(50% - min(50vw,360px))}.island-welcome{top:32px;right:38px}#home .section{padding:0 28px}}
@@ -82,8 +83,32 @@ nav button.active b{color:var(--sage)}
 <section id="detail" class="hidden">
   <button class="action light back" onclick="showPage('home')">← Zurück zur Insel</button>
   <div class="eyebrow">MY LIFE AREA</div><h1 id="areaTitle">Lebensbereich</h1>
-  <div class="card"><div class="card-label">DEINE VISION</div><textarea id="areaVision" rows="3" placeholder="Wie soll sich dieser Lebensbereich anfühlen?"></textarea><button class="action" onclick="saveAreaVision()">Vision speichern</button></div>
-  <div class="card"><div class="card-label">DEINE ZIELE</div><input id="goalInput" placeholder="Ein Ziel für diesen Bereich"><button class="action" onclick="addGoal()">Ziel hinzufügen +</button><div id="goalList"></div></div>
+  <div id="genericAreaContent">
+    <div class="card"><div class="card-label">DEINE VISION</div><textarea id="areaVision" rows="3" placeholder="Wie soll sich dieser Lebensbereich anfühlen?"></textarea><button class="action" onclick="saveAreaVision()">Vision speichern</button></div>
+    <div class="card"><div class="card-label">DEINE ZIELE</div><input id="goalInput" placeholder="Ein Ziel für diesen Bereich"><button class="action" onclick="addGoal()">Ziel hinzufügen +</button><div id="goalList"></div></div>
+  </div>
+  <div id="fitnessContent" class="hidden">
+    <div class="card fitness-week">
+      <div class="card-label">WEEKLY TRAINING PLAN</div><h2>Meine Trainingswoche.</h2>
+      <div class="row" style="margin:12px 0"><button class="action light" onclick="changeFitnessWeek(-7)" aria-label="Vorherige Woche">←</button><div id="fitnessWeekLabel" style="text-align:center;font-size:13px;font-weight:600"></div><button class="action light" onclick="changeFitnessWeek(7)" aria-label="Nächste Woche">→</button></div>
+      <div id="fitnessWeekDays"></div>
+      <div class="card-label" style="margin-top:18px">EINHEIT EINTRAGEN</div>
+      <label class="small-note" for="fitnessDay">Wochentag</label><select id="fitnessDay"></select>
+      <label class="small-note" for="fitnessType">Trainingsart</label><select id="fitnessType"><option>HYROX</option><option>Krafttraining</option><option>Laufen</option><option>Les Mills</option><option>Mobility</option><option>Conditioning</option><option>Rest Day</option><option>Sonstiges</option></select>
+      <input id="fitnessTitle" placeholder="Einheit, z. B. 5 × 1 km Intervalle">
+      <textarea id="fitnessNotes" rows="2" placeholder="Details, Übungen, Gewichte oder Notizen (optional)"></textarea>
+      <button class="action" onclick="addFitnessSession()">Zum Wochenplan hinzufügen +</button>
+    </div>
+    <div class="card">
+      <div class="card-label">WORKOUT LIBRARY</div><h2>Meine Workouts.</h2>
+      <p class="small-note">Speichere Einheiten, die du unterwegs oder später wiederverwenden möchtest.</p>
+      <input id="libraryTitle" placeholder="Name des Workouts">
+      <select id="libraryType"><option>HYROX</option><option>Krafttraining</option><option>Laufen</option><option>Les Mills</option><option>Mobility</option><option>Conditioning</option><option>Sonstiges</option></select>
+      <textarea id="libraryDetails" rows="3" placeholder="Ablauf, Übungen, Sätze, Wiederholungen ..."></textarea>
+      <button class="action" onclick="addFitnessWorkout()">Workout speichern +</button>
+      <div id="fitnessLibrary"></div>
+    </div>
+  </div>
 </section>
 
 <section id="english" class="hidden">
@@ -179,7 +204,24 @@ let mantras=JSON.parse(localStorage.getItem('ines2027Mantras')||'[]');
 if(!wishes.length && localStorage.getItem('inesWishes')){wishes=localStorage.getItem('inesWishes').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false}));localStorage.setItem('ines2027Things',JSON.stringify(wishes));}
 function persist(){localStorage.setItem('inesTasks',JSON.stringify(tasks));localStorage.setItem('inesGoals',JSON.stringify(goals))}
 function showPage(page,button){['home','detail','english','vision','tasks'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');else if(page==='home')document.querySelector('nav button').classList.add('active');renderTasks();if(page==='english')renderEnglish();window.scrollTo(0,0)}
-function openArea(area){currentArea=area;document.getElementById('areaTitle').textContent=area;document.getElementById('areaVision').value=localStorage.getItem('inesVision-'+area)||'';renderGoals();showPage('detail')}
+function openArea(area){currentArea=area;document.getElementById('areaTitle').textContent=area;document.getElementById('genericAreaContent').classList.toggle('hidden',area==='Fitness');document.getElementById('fitnessContent').classList.toggle('hidden',area!=='Fitness');if(area==='Fitness'){renderFitness();}else{document.getElementById('areaVision').value=localStorage.getItem('inesVision-'+area)||'';renderGoals()}showPage('detail')}
+
+let fitnessWeekStart=getMonday(new Date());
+let fitnessPlans=JSON.parse(localStorage.getItem('inesFitnessWeeks')||'{}');
+let fitnessLibrary=JSON.parse(localStorage.getItem('inesFitnessLibrary')||'[]');
+const fitnessDayNames=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function getMonday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fitnessWeekKey(){return dateKey(fitnessWeekStart)}
+function changeFitnessWeek(n){fitnessWeekStart=addDays(fitnessWeekStart,n);renderFitness()}
+function renderFitness(){const key=fitnessWeekKey(),end=addDays(fitnessWeekStart,6);document.getElementById('fitnessWeekLabel').textContent=fitnessWeekStart.toLocaleDateString('de-DE',{day:'2-digit',month:'short'})+' – '+end.toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'});const plan=fitnessPlans[key]||[];document.getElementById('fitnessWeekDays').innerHTML=fitnessDayNames.map((day,i)=>{const items=plan.filter(x=>x.day===i);return '<div class="fitness-day"><div class="row"><strong>'+day+'</strong><span class="small-note">'+addDays(fitnessWeekStart,i).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+'</span></div>'+(items.map(x=>'<div class="fitness-entry"><div class="row"><strong>'+escapeHTML(x.title)+'</strong><button class="action light" style="padding:5px 9px" onclick="deleteFitnessSession(\''+x.id+'\')">×</button></div><div class="small-note">'+escapeHTML(x.type)+(x.done?' · Erledigt ✓':'')+'</div>'+(x.notes?'<div style="font-size:13px;white-space:pre-wrap;margin-top:7px">'+escapeHTML(x.notes)+'</div>':'')+'<div class="inline-actions" style="margin-top:9px"><button class="action light" style="padding:7px 10px" onclick="toggleFitnessDone(\''+x.id+'\')">'+(x.done?'Als offen markieren':'Als erledigt markieren')+'</button></div></div>').join(''):'<div class="small-note" style="margin-top:7px">Noch kein Training geplant.</div>')+'</div>'}).join('');document.getElementById('fitnessDay').innerHTML=fitnessDayNames.map((d,i)=>'<option value="'+i+'">'+d+'</option>').join('');renderFitnessLibrary()}
+function addFitnessSession(){const title=document.getElementById('fitnessTitle').value.trim();if(!title)return;const key=fitnessWeekKey();fitnessPlans[key]=fitnessPlans[key]||[];fitnessPlans[key].push({id:String(Date.now()),day:Number(document.getElementById('fitnessDay').value),type:document.getElementById('fitnessType').value,title,notes:document.getElementById('fitnessNotes').value.trim(),done:false});localStorage.setItem('inesFitnessWeeks',JSON.stringify(fitnessPlans));document.getElementById('fitnessTitle').value='';document.getElementById('fitnessNotes').value='';renderFitness()}
+function toggleFitnessDone(id){const p=fitnessPlans[fitnessWeekKey()]||[];const x=p.find(x=>x.id===id);if(x){x.done=!x.done;localStorage.setItem('inesFitnessWeeks',JSON.stringify(fitnessPlans));renderFitness()}}
+function deleteFitnessSession(id){fitnessPlans[fitnessWeekKey()]=(fitnessPlans[fitnessWeekKey()]||[]).filter(x=>x.id!==id);localStorage.setItem('inesFitnessWeeks',JSON.stringify(fitnessPlans));renderFitness()}
+function addFitnessWorkout(){const title=document.getElementById('libraryTitle').value.trim();if(!title)return;fitnessLibrary.push({id:String(Date.now()),title,type:document.getElementById('libraryType').value,details:document.getElementById('libraryDetails').value.trim()});localStorage.setItem('inesFitnessLibrary',JSON.stringify(fitnessLibrary));document.getElementById('libraryTitle').value='';document.getElementById('libraryDetails').value='';renderFitnessLibrary()}
+function renderFitnessLibrary(){const el=document.getElementById('fitnessLibrary');if(!el)return;el.innerHTML=fitnessLibrary.map((w,i)=>'<div class="fitness-library-item"><div class="row"><strong>'+escapeHTML(w.title)+'</strong><button class="action light" style="padding:5px 9px" onclick="deleteFitnessWorkout(\''+w.id+'\')">×</button></div><div class="small-note">'+escapeHTML(w.type)+'</div>'+(w.details?'<div style="font-size:13px;white-space:pre-wrap;margin-top:7px">'+escapeHTML(w.details)+'</div>':'')+'</div>').join('')||'<p class="small-note">Deine Workout Library ist noch leer.</p>'}
+function deleteFitnessWorkout(id){fitnessLibrary=fitnessLibrary.filter(x=>x.id!==id);localStorage.setItem('inesFitnessLibrary',JSON.stringify(fitnessLibrary));renderFitnessLibrary()}
 function saveAreaVision(){localStorage.setItem('inesVision-'+currentArea,document.getElementById('areaVision').value);alert('Deine Vision wurde gespeichert.')}
 function addGoal(){let el=document.getElementById('goalInput');if(!el.value.trim())return;goals[currentArea]=goals[currentArea]||[];goals[currentArea].push(el.value.trim());persist();el.value='';renderGoals()}
 function renderGoals(){document.getElementById('goalList').innerHTML=(goals[currentArea]||[]).map((g,i)=>'<div class="goal">✧ '+escapeHTML(g)+' <button class="action light" style="float:right;padding:5px 9px" onclick="removeGoal('+i+')">×</button></div>').join('')||'<p class="small-note">Hier ist Platz für deine Ziele.</p>'}
