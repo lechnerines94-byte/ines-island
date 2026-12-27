@@ -17,7 +17,7 @@ h1{font:normal 37px/1.12 Georgia,serif;letter-spacing:-.7px;margin:12px 0}
 h2{font:normal 25px Georgia,serif;margin:9px 0 15px}
 .intro{font:14px/1.65 Arial,sans-serif;color:var(--muted);margin:0}
 .island-welcome{position:absolute;z-index:6;top:24px;right:24px;display:block;text-align:right;color:white;text-shadow:0 2px 12px #172e3060}.welcome-kicker{font-size:9px;letter-spacing:3px;margin-bottom:5px}.welcome-name{font:22px Georgia,serif;letter-spacing:2px}.hero{margin:0;position:relative;width:100vw;height:auto;aspect-ratio:2/3;min-height:0;margin-left:calc(50% - 50vw);border-radius:0;overflow:hidden;background:#7ba7a5;box-shadow:none;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:url('ines-island-new.jpg.png');background-position:center;background-size:100% 100%;transform:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:url('ines-island-map.jpg.png');background-position:center;background-size:100% 100%;transform:none}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#172e3030 0%,transparent 35%,#172e3055 100%)}
 .hero-top{display:none}#home .section{max-width:680px;margin:30px auto;padding:0 18px}#home .hero-foot{bottom:calc(85px + env(safe-area-inset-bottom))}#home:after{content:"Dream it. Believe it. Receive it.";display:block;text-align:center;padding:27px 15px 4px;font:italic 20px Georgia,serif;color:var(--ink)}
 .hero-top .eyebrow{color:#ffffffd9}
@@ -26,7 +26,7 @@ h2{font:normal 25px Georgia,serif;margin:9px 0 15px}
 .pin{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;border:1px solid #ffffffd9;border-radius:50%;background:#fffdf0ed;color:#3e493f;box-shadow:0 4px 18px #203b3540;font-size:18px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
 .pin span{position:absolute;top:47px;left:50%;transform:translateX(-50%);font:11px Arial,sans-serif;color:white;text-shadow:0 1px 6px #172e30;white-space:nowrap}
 .pin:active{scale:.94}
-.hotspot{position:absolute;display:block;border:0;background:transparent;padding:0;cursor:pointer;z-index:3}.hotspot:focus-visible{outline:2px solid white;outline-offset:3px;border-radius:20px}.h-business{left:14%;top:23%;width:34%;height:9%}.h-home{left:62%;top:13%;width:30%;height:9%}.h-english{left:65%;top:27%;width:31%;height:9%}.h-mindset{left:40%;top:36%;width:23%;height:9%}.h-fitness{left:12%;top:45%;width:29%;height:9%}.h-creator{left:65%;top:50%;width:30%;height:9%}.h-social{left:14%;top:59%;width:34%;height:9%}.h-reisen{left:17%;top:78%;width:31%;height:9%}
+.hotspot{position:absolute;display:block;border:0;background:transparent;padding:0;cursor:pointer;z-index:3}.hotspot:focus-visible{outline:2px solid white;outline-offset:3px;border-radius:20px}.h-business{left:12%;top:30%;width:29%;height:7%}.h-home{left:65%;top:20%;width:25%;height:7%}.h-english{left:66%;top:35%;width:31%;height:7%}.h-mindset{left:41%;top:41%;width:24%;height:7%}.h-fitness{left:8%;top:46%;width:29%;height:7%}.h-creator{left:67%;top:50%;width:29%;height:7%}.h-social{left:9%;top:60%;width:33%;height:7%}.h-mode{left:66%;top:68%;width:29%;height:7%}.h-reisen{left:10%;top:80%;width:30%;height:7%}
 .hero-foot{position:absolute;bottom:17px;left:19px;color:white;font-size:9px;letter-spacing:2.5px}
 .section{margin-top:30px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:11px 0;box-shadow:0 5px 20px #40382f08}
@@ -73,6 +73,7 @@ nav button.active b{color:var(--sage)}
     <button class="hotspot h-fitness" aria-label="Fitness" onclick="openArea('Fitness')"></button>
     <button class="hotspot h-creator" aria-label="Creator" onclick="openArea('Creator')"></button>
     <button class="hotspot h-social" aria-label="Social Life" onclick="openArea('Social Life')"></button>
+    <button class="hotspot h-mode" aria-label="Mode" onclick="openArea('Mode')"></button>
     <button class="hotspot h-reisen" aria-label="Reisen" onclick="openArea('Reisen')"></button>
   </div>
   <div class="section">
