@@ -61,7 +61,7 @@ nav button.active b{color:var(--sage)}
 </style>
 </head>
 <body>
-<header class="island-welcome"><div class="welcome-kicker">WELCOME TO</div><div class="welcome-name">INES ISLAND</div></header>
+
 <main>
 <section id="home">
   <div class="hero">
@@ -154,10 +154,10 @@ nav button.active b{color:var(--sage)}
 
 <section id="vision" class="hidden">
   <div class="section" style="padding:0 18px">
-    <div class="eyebrow">YOUR DREAM LIFE · 2027</div><h1>My Vision.</h1><p class="intro">A year of growth, freedom & new beginnings.</p>
-    <div class="card" style="margin-top:22px"><div class="card-label">01 · MY BIG PICTURE</div><h2>Das große Ganze.</h2><p class="small-note">Wie soll sich dein Leben 2027 anfühlen? Was möchtest du verändern, erreichen und erschaffen?</p><textarea id="mainVision" rows="7" placeholder="Im Jahr 2027 fühlt sich mein Leben ..."></textarea><button class="action" onclick="saveMainVision()">Vision speichern</button></div>
-    <div class="card"><div class="card-label">02 · THINGS I WANT TO DO</div><h2>Meine 2027 Bucket List.</h2><p class="small-note">Erlebnisse, Abenteuer und Dinge, die du 2027 unbedingt machen möchtest.</p><div class="row" style="align-items:flex-start"><input id="wishInput" placeholder="Was möchtest du unbedingt erleben?" style="flex:1;min-width:0"><button class="action" style="margin-top:8px;white-space:nowrap" onclick="addWish()">Hinzufügen +</button></div><div id="wishList"></div><p class="small-note" id="wishProgress"></p></div>
-    <div class="card"><div class="card-label">03 · MY MANTRAS</div><h2>Meine Leitsätze.</h2><p class="small-note">Worte, die dich ausrichten, stärken und durch dein Jahr begleiten.</p><div class="practice-box" style="text-align:center"><div class="card-label">MY 2027 REMINDER</div><h2 style="font:italic 22px Georgia,serif;line-height:1.35;margin:12px 0">Dream it. Believe it. Receive it.</h2></div><input id="mantraInput" placeholder="Dein persönlicher Leitsatz ..."><button class="action" onclick="addMantra()">Leitsatz hinzufügen +</button><div id="mantraList"></div></div>
+    <div class="eyebrow">YOUR DREAM LIFE</div><h1>Meine Vision 2027.</h1>
+    <div class="card" style="margin-top:22px"><div class="card-label">MY BIG PICTURE</div><h2>Das große Ganze.</h2><textarea id="mainVision" rows="7" placeholder="Im Jahr 2027 fühlt sich mein Leben ..."></textarea><button class="action" onclick="saveMainVision()">Vision speichern</button></div>
+    <div class="card"><div class="card-label">THINGS I WANT TO DO</div><h2>Meine 2027 Bucket List.</h2><div class="row" style="align-items:flex-start"><input id="wishInput" placeholder="Was möchtest du unbedingt erleben?" style="flex:1;min-width:0"><button class="action" style="margin-top:8px;white-space:nowrap" onclick="addWish()">Hinzufügen +</button></div><div id="wishList"></div><p class="small-note" id="wishProgress"></p></div>
+    <div class="card"><div class="card-label">MY MANTRAS</div><h2>Meine Leitsätze.</h2><div class="practice-box" style="text-align:center"><div class="card-label">MY 2027 REMINDER</div><h2 style="font:italic 22px Georgia,serif;line-height:1.35;margin:12px 0">Dream it. Believe it. Receive it.</h2></div><input id="mantraInput" placeholder="Dein persönlicher Leitsatz ..."><button class="action" onclick="addMantra()">Leitsatz hinzufügen +</button><div id="mantraList"></div></div>
   </div>
 </section>
 <section id="tasks" class="hidden">
