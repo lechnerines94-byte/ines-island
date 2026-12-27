@@ -96,7 +96,7 @@ nav button.active b{color:var(--sage)}
       <input id="libraryTitle" placeholder="Name des Workouts">
       
       <textarea id="libraryDetails" rows="3" placeholder="Ablauf, Übungen, Sätze, Wiederholungen ..."></textarea>
-      <button class="action" onclick="addFitnessWorkout()">Workout speichern +</button><div id="fitnessLibrary"></div>
+      <button class="action" type="button" onclick="addFitnessWorkout()">Workout speichern +</button><p id="fitnessSaveStatus" class="small-note" role="status" aria-live="polite"></p><div id="fitnessLibrary"></div>
     </div>
   </div>
 </section>
@@ -222,7 +222,24 @@ function addFitnessSession(dayIndex){
 }
 function toggleFitnessDone(itemIndex,dayIndex){const plan=fitnessPlans[fitnessDateKey(fitnessWeekStart)]||[];const item=plan.filter(x=>x.day===dayIndex)[itemIndex];if(item){item.done=!item.done;localStorage.setItem('inesFitnessWeeks',JSON.stringify(fitnessPlans));renderFitness()}}
 function deleteFitnessSession(itemIndex,dayIndex){const key=fitnessDateKey(fitnessWeekStart);let count=0;fitnessPlans[key]=(fitnessPlans[key]||[]).filter(x=>{if(x.day!==dayIndex)return true;return count++!==itemIndex});localStorage.setItem('inesFitnessWeeks',JSON.stringify(fitnessPlans));renderFitness()}
-function addFitnessWorkout(){const title=document.getElementById('libraryTitle').value.trim();if(!title)return;fitnessLibrary.push({title,details:document.getElementById('libraryDetails').value.trim()});localStorage.setItem('inesFitnessLibrary',JSON.stringify(fitnessLibrary));document.getElementById('libraryTitle').value='';document.getElementById('libraryDetails').value='';renderFitnessLibrary()}
+function addFitnessWorkout(){
+ const titleField=document.getElementById('libraryTitle');
+ const detailsField=document.getElementById('libraryDetails');
+ const status=document.getElementById('fitnessSaveStatus');
+ const title=titleField?titleField.value.trim():'';
+ if(!title){if(status)status.textContent='Bitte gib deinem Workout zuerst einen Namen.';if(titleField)titleField.focus();return}
+ try{
+  if(!Array.isArray(fitnessLibrary))fitnessLibrary=[];
+  fitnessLibrary.push({title:title,details:detailsField?detailsField.value.trim():''});
+  localStorage.setItem('inesFitnessLibrary',JSON.stringify(fitnessLibrary));
+  if(titleField)titleField.value='';
+  if(detailsField)detailsField.value='';
+  renderFitnessLibrary();
+  if(status)status.textContent='Workout gespeichert ✓';
+ }catch(error){
+  if(status)status.textContent='Speichern nicht möglich: '+error.message;
+ }
+}
 function renderFitnessLibrary(){const el=document.getElementById('fitnessLibrary');el.innerHTML=fitnessLibrary.map((workout,index)=>'<div class="fitness-library-item"><div class="row" style="justify-content:space-between"><strong>'+escapeHTML(workout.title)+'</strong><button class="action light" style="padding:5px 9px" onclick="deleteFitnessWorkout('+index+')">×</button></div>'+(workout.details?'<p style="font-size:13px;white-space:pre-wrap">'+escapeHTML(workout.details)+'</p>':'')+'</div>').join('')||'<p class="small-note">Deine Workout Library ist noch leer.</p>'}
 function deleteFitnessWorkout(index){fitnessLibrary.splice(index,1);localStorage.setItem('inesFitnessLibrary',JSON.stringify(fitnessLibrary));renderFitnessLibrary()}
 function saveAreaVision(){localStorage.setItem('inesVision-'+currentArea,document.getElementById('areaVision').value);alert('Deine Vision wurde gespeichert.')}
