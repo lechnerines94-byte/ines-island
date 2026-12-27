@@ -16,8 +16,8 @@ main{max-width:none;margin:0;padding:0 0 110px}
 h1{font:normal 37px/1.12 Georgia,serif;letter-spacing:-.7px;margin:12px 0}
 h2{font:normal 25px Georgia,serif;margin:9px 0 15px}
 .intro{font:14px/1.65 Arial,sans-serif;color:var(--muted);margin:0}
-.island-welcome{position:absolute;z-index:6;top:24px;right:24px;display:block;text-align:right;color:white;text-shadow:0 2px 12px #172e3060}.welcome-kicker{font-size:9px;letter-spacing:3px;margin-bottom:5px}.welcome-name{font:22px Georgia,serif;letter-spacing:2px}.hero{margin:0;position:relative;width:100vw;height:100svh;min-height:600px;margin-left:calc(50% - 50vw);border-radius:0;overflow:hidden;background:#7ba7a5;box-shadow:none;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:url('ines-island.jpg');background-position:center;background-size:cover;transform:scale(1.015)}
+.island-welcome{position:absolute;z-index:6;top:24px;right:24px;display:block;text-align:right;color:white;text-shadow:0 2px 12px #172e3060}.welcome-kicker{font-size:9px;letter-spacing:3px;margin-bottom:5px}.welcome-name{font:22px Georgia,serif;letter-spacing:2px}.hero{margin:0;position:relative;width:100vw;height:calc(100svh - 104px);min-height:650px;margin-left:calc(50% - 50vw);border-radius:0;overflow:hidden;background:#7ba7a5;box-shadow:none;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background-image:url('ines-island.jpg');background-position:center;background-size:100% 100%;transform:none}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#172e3030 0%,transparent 35%,#172e3055 100%)}
 .hero-top{display:none}#home .section{max-width:680px;margin:30px auto;padding:0 18px}#home .hero-foot{bottom:calc(85px + env(safe-area-inset-bottom))}#home:after{content:"Dream it. Believe it. Receive it.";display:block;text-align:center;padding:27px 15px 4px;font:italic 20px Georgia,serif;color:var(--ink)}
 .hero-top .eyebrow{color:#ffffffd9}
@@ -26,7 +26,7 @@ h2{font:normal 25px Georgia,serif;margin:9px 0 15px}
 .pin{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;border:1px solid #ffffffd9;border-radius:50%;background:#fffdf0ed;color:#3e493f;box-shadow:0 4px 18px #203b3540;font-size:18px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
 .pin span{position:absolute;top:47px;left:50%;transform:translateX(-50%);font:11px Arial,sans-serif;color:white;text-shadow:0 1px 6px #172e30;white-space:nowrap}
 .pin:active{scale:.94}
-.p1{left:17%;top:29%}.p2{left:83%;top:29%}.p3{left:17%;top:55%}.p4{left:83%;top:55%}.p5{left:50%;top:79%}.p6{left:50%;top:43%}.p7{left:17%;top:79%}.p8{left:83%;top:79%}
+.p1{left:24%;top:37%}.p2{left:76%;top:28%}.p3{left:20%;top:67%}.p4{left:78%;top:60%}.p5{left:53%;top:82%}.p6{left:52%;top:48%}.p7{left:72%;top:79%}.p8{left:52%;top:17%}
 .hero-foot{position:absolute;bottom:17px;left:19px;color:white;font-size:9px;letter-spacing:2.5px}
 .section{margin-top:30px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:11px 0;box-shadow:0 5px 20px #40382f08}
@@ -57,7 +57,7 @@ nav button.active b{color:var(--sage)}
 .word-card small{color:var(--muted)}
 .practice-box{background:#eef0e9;border-radius:15px;padding:16px;margin:12px 0}
 
-@media(min-width:600px){.hero{min-height:100svh}.island-welcome{top:32px;right:38px}#home .section{padding:0 28px}}
+@media(min-width:600px){.hero{height:calc(100svh - 104px);min-height:650px}.island-welcome{top:32px;right:38px}#home .section{padding:0 28px}}
 </style>
 </head>
 <body>
