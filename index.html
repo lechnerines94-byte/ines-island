@@ -153,9 +153,12 @@ nav button.active b{color:var(--sage)}
 </section>
 
 <section id="vision" class="hidden">
-  <div class="eyebrow">YOUR DREAM LIFE</div><h1>Meine Vision.</h1><p class="intro">Wie möchtest du leben? Was möchtest du fühlen, erleben und erschaffen?</p>
-  <div class="card"><div class="card-label">MEINE VISION FÜR 2027</div><textarea id="mainVision" rows="8" placeholder="Im Jahr 2027 möchte ich ..."></textarea><button class="action" onclick="saveMainVision()">Vision speichern</button></div>
-  <div class="card"><div class="card-label">WAS MÖCHTE ICH ERLEBEN?</div><textarea id="wishes" rows="5" placeholder="Orte, Erlebnisse, Meilensteine und kleine Dinge, auf die ich mich freue ..."></textarea><button class="action" onclick="saveWishes()">Wünsche speichern</button></div>
+  <div class="section" style="padding:0 18px">
+    <div class="eyebrow">YOUR DREAM LIFE · 2027</div><h1>My Vision.</h1><p class="intro">A year of growth, freedom & new beginnings.</p>
+    <div class="card" style="margin-top:22px"><div class="card-label">01 · MY BIG PICTURE</div><h2>Das große Ganze.</h2><p class="small-note">Wie soll sich dein Leben 2027 anfühlen? Was möchtest du verändern, erreichen und erschaffen?</p><textarea id="mainVision" rows="7" placeholder="Im Jahr 2027 fühlt sich mein Leben ..."></textarea><button class="action" onclick="saveMainVision()">Vision speichern</button></div>
+    <div class="card"><div class="card-label">02 · THINGS I WANT TO DO</div><h2>Meine 2027 Bucket List.</h2><p class="small-note">Erlebnisse, Abenteuer und Dinge, die du 2027 unbedingt machen möchtest.</p><div class="row" style="align-items:flex-start"><input id="wishInput" placeholder="Was möchtest du unbedingt erleben?" style="flex:1;min-width:0"><button class="action" style="margin-top:8px;white-space:nowrap" onclick="addWish()">Hinzufügen +</button></div><div id="wishList"></div><p class="small-note" id="wishProgress"></p></div>
+    <div class="card"><div class="card-label">03 · MY MANTRAS</div><h2>Meine Leitsätze.</h2><p class="small-note">Worte, die dich ausrichten, stärken und durch dein Jahr begleiten.</p><div class="practice-box" style="text-align:center"><div class="card-label">MY 2027 REMINDER</div><h2 style="font:italic 22px Georgia,serif;line-height:1.35;margin:12px 0">Dream it. Believe it. Receive it.</h2></div><input id="mantraInput" placeholder="Dein persönlicher Leitsatz ..."><button class="action" onclick="addMantra()">Leitsatz hinzufügen +</button><div id="mantraList"></div></div>
+  </div>
 </section>
 <section id="tasks" class="hidden">
   <div class="eyebrow">YOUR PLANNING</div><h1>Deine To-dos.</h1><p class="intro">Ein Schritt nach dem anderen. Alles, was du angehst, zählt.</p>
@@ -172,6 +175,9 @@ nav button.active b{color:var(--sage)}
 let tasks=JSON.parse(localStorage.getItem('inesTasks')||'[]');
 let goals=JSON.parse(localStorage.getItem('inesGoals')||'{}');
 let currentArea='';
+let wishes=JSON.parse(localStorage.getItem('ines2027Things')||'[]');
+let mantras=JSON.parse(localStorage.getItem('ines2027Mantras')||'[]');
+if(!wishes.length && localStorage.getItem('inesWishes')){wishes=localStorage.getItem('inesWishes').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false}));localStorage.setItem('ines2027Things',JSON.stringify(wishes));}
 function persist(){localStorage.setItem('inesTasks',JSON.stringify(tasks));localStorage.setItem('inesGoals',JSON.stringify(goals))}
 function showPage(page,button){['home','detail','english','vision','tasks'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');else if(page==='home')document.querySelector('nav button').classList.add('active');renderTasks();if(page==='english')renderEnglish();window.scrollTo(0,0)}
 function openArea(area){currentArea=area;document.getElementById('areaTitle').textContent=area;document.getElementById('areaVision').value=localStorage.getItem('inesVision-'+area)||'';renderGoals();showPage('detail')}
@@ -220,7 +226,13 @@ function nextSpeakingPrompt(){let p=speakingPrompts[Math.floor(Math.random()*spe
 function saveSpeaking(){localStorage.setItem('inesSpeakingNote',document.getElementById('speakingAnswer').value);document.getElementById('speakingSaved').textContent='Deine Notiz ist auf diesem Gerät gespeichert.'}
 
 function saveMainVision(){localStorage.setItem('inesMainVision',document.getElementById('mainVision').value);alert('Deine Vision wurde gespeichert.')}
-function saveWishes(){localStorage.setItem('inesWishes',document.getElementById('wishes').value);alert('Deine Wünsche wurden gespeichert.')}
-document.getElementById('mainVision').value=localStorage.getItem('inesMainVision')||'';document.getElementById('wishes').value=localStorage.getItem('inesWishes')||'';renderTasks();renderEnglish();
+function saveWishes(){localStorage.setItem('inesWishes',wishes.map(w=>(w.done?'✓ ':'')+w.text).join(String.fromCharCode(10)))}
+function addWish(){let el=document.getElementById('wishInput');if(!el.value.trim())return;wishes.push({text:el.value.trim(),done:false});localStorage.setItem('ines2027Things',JSON.stringify(wishes));el.value='';renderVisionLists()}
+function toggleWish(i){wishes[i].done=!wishes[i].done;localStorage.setItem('ines2027Things',JSON.stringify(wishes));saveWishes();renderVisionLists()}
+function deleteWish(i){wishes.splice(i,1);localStorage.setItem('ines2027Things',JSON.stringify(wishes));saveWishes();renderVisionLists()}
+function addMantra(){let el=document.getElementById('mantraInput');if(!el.value.trim())return;mantras.push(el.value.trim());localStorage.setItem('ines2027Mantras',JSON.stringify(mantras));el.value='';renderVisionLists()}
+function deleteMantra(i){mantras.splice(i,1);localStorage.setItem('ines2027Mantras',JSON.stringify(mantras));renderVisionLists()}
+function renderVisionLists(){let wl=document.getElementById('wishList');if(wl)wl.innerHTML=wishes.map((w,i)=>'<div class="task"><input type="checkbox" '+(w.done?'checked':'')+' onchange="toggleWish('+i+')"><span style="flex:1" class="'+(w.done?'done':'')+'">'+escapeHTML(w.text)+'</span><button class="action light" style="padding:6px 10px" onclick="deleteWish('+i+')">×</button></div>').join('')||'<p class="small-note">Deine Bucket List wartet auf die ersten Abenteuer.</p>';let progress=document.getElementById('wishProgress');if(progress)progress.textContent=wishes.filter(w=>w.done).length+' von '+wishes.length+' Erlebnissen abgehakt';let ml=document.getElementById('mantraList');if(ml)ml.innerHTML=mantras.map((m,i)=>'<div class="word-card"><div class="row"><strong style="font:italic 18px Georgia,serif">'+escapeHTML(m)+'</strong><button class="action light" style="padding:6px 10px" onclick="deleteMantra('+i+')">×</button></div></div>').join('')||'<p class="small-note">Hier sammelst du deine persönlichen Leitsätze.</p>'}
+document.getElementById('mainVision').value=localStorage.getItem('inesMainVision')||'';renderVisionLists();renderTasks();renderEnglish();
 </script>
 </body></html>
